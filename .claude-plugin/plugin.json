@@ -1,7 +1,7 @@
 {
   "name": "deckmate",
   "displayName": "Deckmate.app",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Connects Claude Code to the Deckmate presentation app on your Mac. Claude reads the slides you send with your marks and a picture of each, then changes them, writes speaker notes, adds slides or returns review notes, each saved by Deckmate with Undo.",
   "author": {
     "name": "RAIVEN",
@@ -13,7 +13,7 @@
   "supportUrl": "https://deckmate.app/about/",
   "privacyPolicyUrl": "https://deckmate.app/privacy/",
   "license": "MIT",
-  "icon": "./assets/icon-1024.png",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "presentations",
     "slides",

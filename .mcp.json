@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "deckmate": {
-      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/deckmate-connect",
-      "args": ["sdk"]
+      "command": "sh",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/deckmate-connect", "sdk"]
     }
   }
 }
