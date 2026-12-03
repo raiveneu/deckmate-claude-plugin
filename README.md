@@ -57,16 +57,25 @@ to send, or the whole deck while you share it with Share Whole Deck, after you
 confirm. Claude Code passes that content to Claude as part of your conversation,
 like any other tool result. Deckmate does not read your Claude conversation.
 
-## Install from a local checkout
+## Install
 
 From a Terminal, with Claude Code installed:
+
+```bash
+claude plugin marketplace add raiveneu/deckmate-claude-plugin
+claude plugin install deckmate@deckmate.app
+```
+
+After installing, connect from Deckmate and start a new Claude Code session in any folder.
+
+### Install from a local checkout
+
+If you already cloned the repository, add the marketplace from your checkout:
 
 ```bash
 claude plugin marketplace add /path/to/deckmate-claude-plugin
 claude plugin install deckmate@deckmate.app
 ```
-
-Then connect from Deckmate and start a new Claude Code session in any folder.
 
 ## Example prompts
 
