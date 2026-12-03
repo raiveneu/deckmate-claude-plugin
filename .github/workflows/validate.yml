@@ -1,0 +1,29 @@
+name: Validate Claude plugin
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install Claude Code
+        run: npm install --global @anthropic-ai/claude-code@2.1.332
+      - name: Validate plugin and marketplace
+        run: |
+          claude plugin validate . --strict
+          claude plugin validate .claude-plugin/plugin.json --strict --profile directory
+          claude plugin validate .claude-plugin/marketplace.json --strict
+      - name: Test the macOS launcher
+        run: bash tests/launcher-test.sh

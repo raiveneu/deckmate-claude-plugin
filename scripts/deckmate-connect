@@ -1,0 +1,50 @@
+#!/bin/sh
+# Starts Deckmate's side of the connection: the tool server ("sdk") that Claude Code
+# talks to, or the check that runs before each Deckmate tool call ("hook").
+#
+# Both run inside the Deckmate app that is currently connected, with the copy of
+# Node.js built into that app. When you choose Connect Claude, Deckmate writes
+# the file read below; it holds five paths inside the Deckmate app and its private
+# connection folder, one per line, followed by an ID for that connection, which this
+# script does not need. This script only reads that file and starts one
+# of those programs. It downloads nothing, installs nothing and opens no network
+# connection.
+
+pointer="$HOME/Library/Application Support/Deckmate/claude-plugin/connection"
+message="Deckmate is not connected. Open Deckmate, choose Connect Claude, then start a new Claude session."
+
+case "$1" in
+  sdk) code=1 ;;
+  hook) code=2 ;; # Exit status 2 tells Claude Code to block the call and show the message.
+  *) printf '%s\n' "deckmate-connect: expected sdk or hook" >&2; exit 2 ;;
+esac
+
+fail() { printf '%s\n' "$message" >&2; exit "$code"; }
+
+[ -f "$pointer" ] || fail
+{
+  IFS= read -r format
+  IFS= read -r node
+  IFS= read -r sdk_entry
+  IFS= read -r sdk_config
+  IFS= read -r hook_entry
+  IFS= read -r hook_config
+} < "$pointer" || fail
+case "$format" in
+  deckmate-claude-plugin-connection-v1) ;;
+  deckmate-claude-plugin-connection-*)
+    printf '%s\n' "This Deckmate plugin is older than your Deckmate app. Update the Deckmate plugin in Claude Code, then start a new Claude session." >&2
+    exit "$code" ;;
+  *) fail ;;
+esac
+
+if [ "$1" = sdk ]; then entry=$sdk_entry; config=$sdk_config; else entry=$hook_entry; config=$hook_config; fi
+for file in "$node" "$entry" "$config"; do
+  case "$file" in
+    /*) [ -f "$file" ] || fail ;;
+    *) fail ;;
+  esac
+done
+[ -x "$node" ] || fail
+
+exec "$node" "$entry" --native-config "$config"

@@ -1,0 +1,16 @@
+{
+  "name": "deckmate.app",
+  "owner": {
+    "name": "RAIVEN"
+  },
+  "metadata": {
+    "description": "The Deckmate plugin for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "deckmate",
+      "source": "./",
+      "description": "Connects Claude Code to the Deckmate presentation app on your Mac."
+    }
+  ]
+}

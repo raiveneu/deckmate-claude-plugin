@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__plugin_deckmate_deckmate__deckmate_[a-z_]+$",
+        "hooks": [
+          { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/deckmate-connect hook", "timeout": 30 }
+        ]
+      }
+    ]
+  }
+}
